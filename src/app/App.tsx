@@ -1,5 +1,5 @@
 import { useI18n } from '#shared/i18n'
-import { HashRouter, Link, NavLink, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, NavLink, Route, Routes } from 'react-router-dom'
 import { CatalogPage } from '#pages/catalog'
 import { ExamPage } from '#pages/exam'
 import { LecturePage } from '#pages/lecture'
@@ -10,7 +10,7 @@ import styles from './App.module.scss'
 
 export function App() {
   const { locale, setLocale, t } = useI18n()
-  return <HashRouter>
+  return <BrowserRouter basename={import.meta.env.BASE_URL}>
     <header className={styles.header}>
       <div className={styles.shell + ' ' + styles.headerRow}>
         <Link className={styles.brand} to={homePath}>
@@ -36,5 +36,5 @@ export function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </main>
-  </HashRouter>
+  </BrowserRouter>
 }

@@ -53,7 +53,6 @@
     {
       "id": "q-03",
       "prompt": "Как называется совокупность клеток и межклеточного вещества, имеющих общее происхождение, одинаковое строение и функции?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -74,7 +73,6 @@
     {
       "id": "q-04",
       "prompt": "Какие общие признаки имеют клетки?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -95,7 +93,6 @@
     {
       "id": "q-05",
       "prompt": "Какую функцию выполняет эпителиальная ткань?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -116,7 +113,6 @@
     {
       "id": "q-06",
       "prompt": "Как происходит увеличение массы тела в течение жизни?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -137,7 +133,6 @@
     {
       "id": "q-07",
       "prompt": "Какое количество клеток в организме человека?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -158,7 +153,6 @@
     {
       "id": "q-08",
       "prompt": "Какой процесс лежит в основе жизнедеятельности организма?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -179,7 +173,6 @@
     {
       "id": "q-09",
       "prompt": "Как называется раннее морфофункциональное развитие организма у детей и подростков?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -200,7 +193,6 @@
     {
       "id": "q-10",
       "prompt": "Из чего состоит организм человека?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -221,7 +213,6 @@
     {
       "id": "q-11",
       "prompt": "Как называется продукт жизнедеятельности клеток, состоящий из основного вещества и расположенных в нем волокон соединительной ткани?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -242,7 +233,6 @@
     {
       "id": "q-12",
       "prompt": "Клетка способна к росту, регенерации и",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "размножению"
@@ -251,7 +241,6 @@
     {
       "id": "q-13",
       "prompt": "Элементарная, универсальная единица живой материи называется",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "клетка"
@@ -260,7 +249,6 @@
     {
       "id": "q-14",
       "prompt": "Совокупность реакций, обеспечивающих поддержание или восстановление относительно динамического постоянства внутренней среды и некоторых физиологических функций организма человека — это:",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -281,7 +269,6 @@
     {
       "id": "q-15",
       "prompt": "Какой возраст характеризуется незначительными изменениями строения тела?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -302,7 +289,6 @@
     {
       "id": "q-16",
       "prompt": "Органы человека построены из",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -323,7 +309,6 @@
     {
       "id": "q-17",
       "prompt": "К чему приводит нарушение деятельности одного органа человека?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -344,7 +329,6 @@
     {
       "id": "q-18",
       "prompt": "Совокупность клеток и межклеточного вещества, имеющих общее происхождение, одинаковое строение и функции, называется",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "тканью"
@@ -353,7 +337,6 @@
     {
       "id": "q-19",
       "prompt": "Что состоит из клеток и межклеточного вещества?",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "Ткани"
@@ -362,7 +345,6 @@
     {
       "id": "q-20",
       "prompt": "Процесс поддержания жизненно важных факторов на необходимом уровне, лежащий в основе жизнедеятельности организма",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -383,7 +365,6 @@
     {
       "id": "q-21",
       "prompt": "Какие вещества входят в состав костей?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -404,7 +385,6 @@
     {
       "id": "q-22",
       "prompt": "Чем обеспечивается твердость костей?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -425,7 +405,6 @@
     {
       "id": "q-23",
       "prompt": "Чем обеспечивается эластичность и упругость костей?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -446,7 +425,6 @@
     {
       "id": "q-24",
       "prompt": "Какими становятся кости при систематическом выполнении значительных по объему и интенсивности статических и динамических упражнений?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -467,7 +445,6 @@
     {
       "id": "q-25",
       "prompt": "Сколько костей имеет скелет человека?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -488,7 +465,6 @@
     {
       "id": "q-26",
       "prompt": "На что влияет дефицит питательных веществ, солей или нарушение обменных процессов?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -509,7 +485,6 @@
     {
       "id": "q-27",
       "prompt": "Сколько позвонков имеет позвоночник человека?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -530,7 +505,6 @@
     {
       "id": "q-28",
       "prompt": "Какие кости человека трубчатые?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -551,7 +525,6 @@
     {
       "id": "q-29",
       "prompt": "Чем соединены все кости скелета?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -572,7 +545,6 @@
     {
       "id": "q-30",
       "prompt": "К какой группе костей относятся ребра, грудина, позвонки?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -593,7 +565,6 @@
     {
       "id": "q-31",
       "prompt": "Правильно организованная физическая нагрузка при выполнении силовых и скоростно-силовых упражнений способствует:",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -614,7 +585,6 @@
     {
       "id": "q-32",
       "prompt": "Недостаток в организме каких витаминов делает кости более хрупкими?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -635,7 +605,6 @@
     {
       "id": "q-33",
       "prompt": "Какие мышцы входят в структуру опорно-двигательного аппарата?",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "Скелетные"
@@ -655,7 +624,6 @@
     {
       "id": "q-35",
       "prompt": "Какой отдел позвоночника имеет 12 позвонков?",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "Грудной"
@@ -664,7 +632,6 @@
     {
       "id": "q-36",
       "prompt": "Продукт жизнедеятельности клеток, состоящий из основного вещества и расположенных в нем волокон соединительной ткани — это",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "межклеточное вещество"
@@ -673,7 +640,6 @@
     {
       "id": "q-37",
       "prompt": "Какие волокна передают импульсы от головного и спинного мозга и приводят мышцы в рабочее состояние?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -694,7 +660,6 @@
     {
       "id": "q-38",
       "prompt": "Что происходит при систематических занятиях физическими упражнениями и спортом?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -715,7 +680,6 @@
     {
       "id": "q-39",
       "prompt": "К чему могут привести чрезмерные физические нагрузки?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -736,7 +700,6 @@
     {
       "id": "q-40",
       "prompt": "Все кости скелета соединены посредством суставов, связок и",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "сухожилий"
@@ -745,7 +708,6 @@
     {
       "id": "q-41",
       "prompt": "Мышечное волокно состоит из",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "миофибрилл"
@@ -754,7 +716,6 @@
     {
       "id": "q-42",
       "prompt": "Какие мышцы не прикрепляются к костям?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -775,7 +736,6 @@
     {
       "id": "q-43",
       "prompt": "Какие мышцы входят в структуру опорно-двигательного аппарата?",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "Скелетные"
@@ -784,7 +744,6 @@
     {
       "id": "q-44",
       "prompt": "Что является активной частью опорно-двигательного аппарата?",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "МЫШЦЫ"
@@ -793,7 +752,6 @@
     {
       "id": "q-45",
       "prompt": "Какие мышцы относятся к гладким?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -814,7 +772,6 @@
     {
       "id": "q-46",
       "prompt": "К какому виду мускулатуры относится сердечная мышца?",
-      "answerSource": "screenshot",
       "type": "text",
       "accepted": [
         "Поперечно-полосатая"
@@ -823,7 +780,6 @@
     {
       "id": "q-47",
       "prompt": "Какие мышцы участвуют в удержании положения тела и его частей в пространстве?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -844,7 +800,6 @@
     {
       "id": "q-48",
       "prompt": "Что обеспечивает скелетная мускулатура?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -865,7 +820,6 @@
     {
       "id": "q-49",
       "prompt": "Что обеспечивают гладкие мышцы?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {
@@ -886,7 +840,6 @@
     {
       "id": "q-50",
       "prompt": "Какой процент мышечной массы составляют белки?",
-      "answerSource": "screenshot",
       "type": "single",
       "options": [
         {

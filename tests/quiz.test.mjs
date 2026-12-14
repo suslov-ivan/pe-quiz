@@ -27,7 +27,7 @@ test('lecture JSON uses unique IDs and valid answer keys', () => {
       assert.ok(nonempty(question.id) && !questionIds.has(question.id))
       questionIds.add(question.id)
       assert.ok(nonempty(question.prompt))
-      assert.ok(nonempty(question.explanation) || question.answerSource === 'screenshot')
+      if (question.explanation !== undefined) assert.ok(nonempty(question.explanation))
       if (question.type === 'matching') {
         assert.ok(question.pairs.length > 1)
         assert.equal(new Set(question.pairs.map(pair => pair.label)).size, question.pairs.length)

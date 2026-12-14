@@ -8,11 +8,9 @@ export function AnswerFeedback({ question, answer }: { question: Question; answe
   const correct = isCorrect(question, answer)
   const answerText = describeAnswer(question, answer)
   return <div className={correct ? styles.correct : styles.incorrect}>
-    <strong>{question.answerSource === 'screenshot'
-      ? correct ? t('screenshotMatch') : t('screenshotMismatch')
-      : correct ? t('correct') : t('incorrect')}</strong>
+    <strong>{t(correct ? 'answerMatchesKey' : 'answerDiffersFromKey')}</strong>
     <p>{t('yourAnswer')} — {answerText ? <span lang="ru">{answerText}</span> : t('noAnswer')}</p>
-    <p>{question.answerSource === 'screenshot' ? t('screenshotAnswer') : t('correctAnswer')} — <span lang="ru">{correctAnswer(question)}</span></p>
+    <p>{t('keyAnswer')} — <span lang="ru">{correctAnswer(question)}</span></p>
     {question.explanation && <p lang="ru">{question.explanation}</p>}
   </div>
 }

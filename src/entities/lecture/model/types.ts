@@ -3,7 +3,6 @@ type QuestionBase = {
   id: string
   prompt: string
   explanation?: string
-  answerSource?: 'screenshot'
 }
 export type Question = QuestionBase & (
   | { type: 'single'; options: Option[]; correct: string }
