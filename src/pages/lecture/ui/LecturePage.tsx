@@ -14,7 +14,7 @@ export function LecturePage({ notFound }: { notFound: ReactNode }) {
   const labels = locale === 'en' && lecture.english ? lecture.english : lecture
   const labelLanguage = labels === lecture ? 'ru' : 'en'
 
-  return <>
+  return <div className={pageStyles.narrow}>
     <Link className={pageStyles.back} to={homePath}>{t('backToLectures')}</Link>
     <div className={pageStyles.intro}>
       {lecture.demo && <span className={pageStyles.badge}>{t('demo')}</span>}
@@ -23,5 +23,5 @@ export function LecturePage({ notFound }: { notFound: ReactNode }) {
       <p>{questionCount(lecture.questions.length)}</p>
     </div>
     <TakeQuiz key={lecture.id} lecture={lecture} />
-  </>
+  </div>
 }

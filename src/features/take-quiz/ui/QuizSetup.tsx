@@ -29,12 +29,14 @@ export function QuizSetup(props: Props) {
     <h2>{t('quizSettings')}</h2>
     <fieldset className={choiceStyles.answers}>
       <legend>{t('questionTypes')}</legend>
-      {questionTypes.filter(type => availableTypes.includes(type)).map(type =>
-        <label key={type} className={styles.toggle}>
-          <input type="checkbox" checked={selectedTypes.includes(type)} onChange={() => toggleType(type)} />
-          {t(type)}
-        </label>,
-      )}
+      <div className={styles.typeOptions}>
+        {questionTypes.filter(type => availableTypes.includes(type)).map(type =>
+          <label key={type} className={styles.toggle}>
+            <input type="checkbox" checked={selectedTypes.includes(type)} onChange={() => toggleType(type)} />
+            {t(type)}
+          </label>,
+        )}
+      </div>
     </fieldset>
     <label className={styles.count}>
       {t('questionLimit')}

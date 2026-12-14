@@ -14,9 +14,9 @@ export function CatalogPage() {
       <p>{t('catalogIntro')}</p>
       {locale === 'en' && <p>{t('contentLanguage')}</p>}
     </div>
-    <Link className={styles.lectureCard} to={examPath}>
+    <Link className={styles.examCard} to={examPath}>
       <div><h2>{t('examTitle')}</h2><p>{t('examDescription')}</p></div>
-      <span className={styles.arrow} aria-hidden="true">→</span>
+      <span className={styles.examArrow} aria-hidden="true">↗</span>
     </Link>
     <ul className={styles.catalog}>
       {lectures.map(lecture => {
@@ -29,9 +29,14 @@ export function CatalogPage() {
               {lecture.demo && <span className={pageStyles.badge}>{t('demo')}</span>}
               <h2 lang={labelLanguage}>{labels.title}</h2>
               {labels.topic && <p lang={labelLanguage}>{labels.topic}</p>}
-              <p>{questionCount(lecture.questions.length)}{last && ' · ' + t('latestResult') + ' ' + number(last.score) + ' / ' + number(last.total)}</p>
             </div>
-            <span className={styles.arrow} aria-hidden="true">→</span>
+            <div className={styles.footer}>
+              <div>
+                <span>{questionCount(lecture.questions.length)}</span>
+                {last && <small>{t('latestResult')} {number(last.score)} / {number(last.total)}</small>}
+              </div>
+              <span className={styles.arrow} aria-hidden="true">→</span>
+            </div>
           </Link>
         </li>
       })}

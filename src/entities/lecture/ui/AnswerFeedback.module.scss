@@ -1,3 +1,11 @@
-.correct, .incorrect { border-inline-start: 3px solid; border-radius: .25rem; padding: .65rem .8rem; margin-top: .85rem; }
-.correct { border-color: #82d7ad; background: #20332e; }
-.incorrect { border-color: #ffac9e; background: #3b292b; }
+.correct, .incorrect {
+  border: 1px solid;
+  border-inline-start-width: 3px;
+  border-radius: .65rem;
+  padding: .75rem .9rem;
+  margin-top: .85rem;
+}
+.correct { border-color: #5e8157; background: #223226; }
+.incorrect { border-color: #aa7971; background: #382827; }
+.correct strong { color: #bee7a9; }
+.incorrect strong { color: #ffc0b2; }

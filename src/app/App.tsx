@@ -14,7 +14,8 @@ export function App() {
     <header className={styles.header}>
       <div className={styles.shell + ' ' + styles.headerRow}>
         <Link className={styles.brand} to={homePath}>
-          <span className={styles.mark} aria-hidden="true">✓</span> pe-quiz
+          <img className={styles.mark} src={import.meta.env.BASE_URL + 'pe-quiz.svg'} alt="" width="36" height="36" />
+          <span>pe-quiz</span>
         </Link>
         <div className={styles.headerControls}>
           <NavLink className={styles.statisticsLink} to={statisticsPath}>{t('statistics')}</NavLink>
