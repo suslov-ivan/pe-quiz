@@ -1,7 +1,8 @@
+import { useI18n } from '#shared/i18n'
 import { useEffect, useRef, useState } from 'react'
 import type { Attempt } from '#entities/attempt'
 import type { Lecture, Question } from '#entities/lecture'
-import { buildExam, canBuildExam, examRules } from '../model/exam.ts'
+import { buildExam, canBuildExam, examHistoryKey, examRules } from '../model/exam.ts'
 import { prepare } from '../model/session.ts'
 import { useQuizSession } from '../model/useQuizSession.ts'
 import { AttemptHistory } from './AttemptHistory.tsx'
@@ -13,8 +14,9 @@ import styles from './TakeQuiz.module.scss'
 type Props = { lecture: Lecture; lectures?: never } | { lecture?: never; lectures: Lecture[] }
 
 export function TakeQuiz({ lecture, lectures }: Props) {
+  const { t } = useI18n()
   const exam = !lecture
-  const session = useQuizSession(lecture?.id ?? 'exam:first-year', exam ? 'exam' : 'study')
+  const session = useQuizSession(lecture?.id ?? examHistoryKey, exam ? 'exam' : 'study')
   const heading = useRef<HTMLHeadingElement>(null)
   const { run, result } = session
   const position = run?.index
@@ -49,7 +51,7 @@ export function TakeQuiz({ lecture, lectures }: Props) {
       heading={heading} submit={session.submit} leave={session.leaveRun} />
   }
   if (result) {
-    return <QuizResult result={result} heading={heading} fromScreenshots={exam || lecture.fromScreenshots}
+    return <QuizResult result={result} heading={heading}
       retry={exam ? undefined : retry} restart={start} configure={session.leaveResult} />
   }
 
@@ -57,12 +59,12 @@ export function TakeQuiz({ lecture, lectures }: Props) {
     const available = canBuildExam(lectures)
 
     return <section className={styles.panel}>
-      <h2>Пробная аттестация</h2>
-      <p>{examRules.questions} вопросов из всех лекций курса. Результат и разбор появятся после последнего вопроса.</p>
-      <p>Максимум — {examRules.maxScore} баллов. Минимум — {examRules.passScore}.</p>
-      <p>Все вопросы имеют одинаковый вес. Ответы из снимков проверяются по ключу приложения.</p>
-      {!available && <p role="status">В банке пока недостаточно вопросов для полного экзамена.</p>}
-      <div className={styles.actions}><button disabled={!available} onClick={start}>Начать экзамен</button></div>
+      <h2>{t('mockAssessment')}</h2>
+      <p>{t('examSize', { count: examRules.questions })}</p>
+      <p>{t('examThreshold', { max: examRules.maxScore, pass: examRules.passScore })}</p>
+      <p>{t('examWeights')}</p>
+      {!available && <p role="status">{t('examUnavailable')}</p>}
+      <div className={styles.actions}><button disabled={!available} onClick={start}>{t('startExam')}</button></div>
       <AttemptHistory attempts={session.history} exam />
     </section>
   }

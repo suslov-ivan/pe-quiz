@@ -3,7 +3,10 @@
   "title": "Лекция 6",
   "topic": "Нервная и эндокринная системы",
   "order": 6,
-  "fromScreenshots": true,
+  "english": {
+    "title": "Lecture 6",
+    "topic": "The nervous and endocrine systems"
+  },
   "questions": [
     {
       "id": "q-01",

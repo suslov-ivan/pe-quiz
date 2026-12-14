@@ -3,7 +3,10 @@
   "title": "Лекция 4",
   "topic": "Кровообращение и дыхание",
   "order": 4,
-  "fromScreenshots": true,
+  "english": {
+    "title": "Lecture 4",
+    "topic": "Circulation and respiration"
+  },
   "questions": [
     {
       "id": "q-01",

@@ -1,6 +1,7 @@
 import type { Lecture, Question } from '#entities/lecture'
 import { shuffle } from '#shared/lib/shuffle'
 
+export const examHistoryKey = 'exam:first-year'
 export const examRules = { questions: 60, maxScore: 100, passScore: 40 }
 
 function examLectures(lectures: Lecture[]) {
@@ -38,5 +39,3 @@ export function examGrade(correct: number) {
     passed: correct * examRules.maxScore >= examRules.passScore * examRules.questions,
   }
 }
-
-export const formatPoints = new Intl.NumberFormat('ru', { maximumFractionDigits: 2 }).format

@@ -3,7 +3,10 @@
   "title": "Лекция 5",
   "topic": "Физиология мышц",
   "order": 5,
-  "fromScreenshots": true,
+  "english": {
+    "title": "Lecture 5",
+    "topic": "Muscle physiology"
+  },
   "questions": [
     {
       "id": "q-01",

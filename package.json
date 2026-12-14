@@ -27,6 +27,7 @@
     "#entities/*": "./src/entities/*/index.ts",
     "#features/*": "./src/features/*/index.ts",
     "#pages/*": "./src/pages/*/index.ts",
+    "#shared/i18n": "./src/shared/i18n/index.ts",
     "#shared/routes": "./src/shared/routes/index.ts",
     "#shared/lib/*": "./src/shared/lib/*.ts",
     "#shared/ui/*": "./src/shared/ui/*"

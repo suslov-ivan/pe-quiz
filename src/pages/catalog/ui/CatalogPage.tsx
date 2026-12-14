@@ -1,31 +1,35 @@
+import { useI18n } from '#shared/i18n'
 import { Link } from 'react-router-dom'
 import { readHistory } from '#entities/attempt'
-import { questionLabel } from '#entities/lecture'
 import { lectures } from '#entities/lecture/catalog'
 import { examPath, lecturePath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './CatalogPage.module.scss'
 
 export function CatalogPage() {
+  const { locale, t, number, questionCount } = useI18n()
   return <>
     <div className={pageStyles.intro}>
-      <h1>Лекции</h1>
-      <p>Выберите лекцию для тренировки или пройдите общий экзамен.</p>
+      <h1>{t('lectures')}</h1>
+      <p>{t('catalogIntro')}</p>
+      {locale === 'en' && <p>{t('contentLanguage')}</p>}
     </div>
     <Link className={styles.lectureCard} to={examPath}>
-      <div><h2>Общий экзамен</h2><p>Промежуточная аттестация по всем лекциям</p></div>
+      <div><h2>{t('examTitle')}</h2><p>{t('examDescription')}</p></div>
       <span className={styles.arrow} aria-hidden="true">→</span>
     </Link>
     <ul className={styles.catalog}>
       {lectures.map(lecture => {
         const [last] = readHistory(lecture.id)
+        const labels = locale === 'en' && lecture.english ? lecture.english : lecture
+        const labelLanguage = labels === lecture ? 'ru' : 'en'
         return <li key={lecture.id}>
           <Link className={styles.lectureCard} to={lecturePath(lecture.id)}>
             <div>
-              {lecture.demo && <span className={pageStyles.badge}>Демо</span>}
-              <h2>{lecture.title}</h2>
-              {lecture.topic && <p>{lecture.topic}</p>}
-              <p>{questionLabel(lecture.questions.length)}{last && ' · Последний результат ' + last.score + ' / ' + last.total}</p>
+              {lecture.demo && <span className={pageStyles.badge}>{t('demo')}</span>}
+              <h2 lang={labelLanguage}>{labels.title}</h2>
+              {labels.topic && <p lang={labelLanguage}>{labels.topic}</p>}
+              <p>{questionCount(lecture.questions.length)}{last && ' · ' + t('latestResult') + ' ' + number(last.score) + ' / ' + number(last.total)}</p>
             </div>
             <span className={styles.arrow} aria-hidden="true">→</span>
           </Link>

@@ -3,7 +3,10 @@
   "title": "Лекция 1",
   "topic": "Двигательная активность, обмен веществ и утомление",
   "order": 1,
-  "fromScreenshots": true,
+  "english": {
+    "title": "Lecture 1",
+    "topic": "Physical activity, metabolism, and fatigue"
+  },
   "questions": [
     {
       "id": "q-01",

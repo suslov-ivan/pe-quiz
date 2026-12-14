@@ -1,13 +1,9 @@
+import { useI18n } from '#shared/i18n'
 import type { Question } from '#entities/lecture'
 import choiceStyles from '#shared/ui/choice.module.scss'
 import styles from './TakeQuiz.module.scss'
 
-export const questionTypes: { id: Question['type']; label: string }[] = [
-  { id: 'single', label: 'Один вариант' },
-  { id: 'multiple', label: 'Несколько вариантов' },
-  { id: 'text', label: 'Текстовый ответ' },
-  { id: 'matching', label: 'Соответствие' },
-]
+const questionTypes: Question['type'][] = ['single', 'multiple', 'text', 'matching']
 
 type Props = {
   availableTypes: Question['type'][]
@@ -25,39 +21,40 @@ type Props = {
 }
 
 export function QuizSetup(props: Props) {
+  const { t, number } = useI18n()
   const { availableTypes, selectedTypes, toggleType, availableCount, limit, setLimit,
     shuffleQuestions, setShuffleQuestions, shuffleOptions, setShuffleOptions, start, retryLast } = props
 
   return <section className={styles.panel}>
-    <h2>Настройки теста</h2>
+    <h2>{t('quizSettings')}</h2>
     <fieldset className={choiceStyles.answers}>
-      <legend>Типы заданий</legend>
-      {questionTypes.filter(type => availableTypes.includes(type.id)).map(type =>
-        <label key={type.id} className={styles.toggle}>
-          <input type="checkbox" checked={selectedTypes.includes(type.id)} onChange={() => toggleType(type.id)} />
-          {type.label}
+      <legend>{t('questionTypes')}</legend>
+      {questionTypes.filter(type => availableTypes.includes(type)).map(type =>
+        <label key={type} className={styles.toggle}>
+          <input type="checkbox" checked={selectedTypes.includes(type)} onChange={() => toggleType(type)} />
+          {t(type)}
         </label>,
       )}
     </fieldset>
     <label className={styles.count}>
-      Количество вопросов
+      {t('questionLimit')}
       <select value={limit} disabled={!availableCount} onChange={event => setLimit(Number(event.target.value))}>
-        <option value={0}>Все доступные ({availableCount})</option>
+        <option value={0}>{t('allQuestions', { count: availableCount })}</option>
         {Array.from({ length: Math.max(0, availableCount - 1) }, (_, index) => index + 1)
-          .map(count => <option value={count} key={count}>{count}</option>)}
+          .map(count => <option value={count} key={count}>{number(count)}</option>)}
       </select>
     </label>
     <label className={styles.toggle}>
       <input type="checkbox" checked={shuffleQuestions} onChange={event => setShuffleQuestions(event.target.checked)} />
-      Перемешивать вопросы
+      {t('shuffleQuestions')}
     </label>
     <label className={styles.toggle}>
       <input type="checkbox" checked={shuffleOptions} onChange={event => setShuffleOptions(event.target.checked)} />
-      Перемешивать варианты ответа
+      {t('shuffleOptions')}
     </label>
     <div className={styles.actions}>
-      <button disabled={!availableCount} onClick={start}>Начать тест</button>
-      {retryLast && <button className={styles.secondary} onClick={retryLast}>Повторить последние ошибки</button>}
+      <button disabled={!availableCount} onClick={start}>{t('startQuiz')}</button>
+      {retryLast && <button className={styles.secondary} onClick={retryLast}>{t('retryLast')}</button>}
     </div>
   </section>
 }

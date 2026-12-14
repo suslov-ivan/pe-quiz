@@ -19,8 +19,8 @@ export type Lecture = {
   title: string
   demo?: boolean
   topic?: string
+  english?: { title: string; topic?: string }
   order?: number
-  fromScreenshots?: boolean
   questions: Question[]
 }
 export type Answer = string | string[]

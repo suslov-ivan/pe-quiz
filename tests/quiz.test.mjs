@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { correctAnswer, isCorrect } from '#entities/lecture'
-import { readHistory, saveAttempt } from '#entities/attempt'
+import { readHistory, saveAttempt, summarizeAttempts } from '#entities/attempt'
 import { shuffle } from '#shared/lib/shuffle'
 import { buildExam, canBuildExam, examGrade, examRules } from '../src/features/take-quiz/model/exam.ts'
 import { prepare, summarize } from '../src/features/take-quiz/model/session.ts'
@@ -157,4 +157,15 @@ test('history isolates lectures, retains 20 attempts and tolerates storage error
   assert.deepEqual(readHistory('two'), [])
   storage.setItem = () => { throw new Error('Quota exceeded') }
   assert.equal(saveAttempt('one', attempt), false)
+})
+
+test('statistics weights accuracy by answered questions and compares best attempts by ratio', () => {
+  const latest = { score: 3, total: 5, missed: ['a', 'b'], mode: 'study' }
+  const previous = { score: 2, total: 2, missed: [], mode: 'study' }
+  assert.deepEqual(summarizeAttempts([latest, previous]), {
+    count: 2, answered: 7, matched: 5, accuracy: 5 / 7, latest, best: previous,
+  })
+  assert.equal(summarizeAttempts([]).accuracy, undefined)
+  assert.equal(summarizeAttempts([]).best, undefined)
+  assert.equal(summarizeAttempts([{ score: 0, total: 1, missed: ['a'], mode: 'study' }]).accuracy, 0)
 })

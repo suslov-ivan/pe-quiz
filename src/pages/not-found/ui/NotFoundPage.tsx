@@ -1,6 +1,8 @@
+import { useI18n } from '#shared/i18n'
 import { Link } from 'react-router-dom'
 import { homePath } from '#shared/routes'
 
 export function NotFoundPage() {
-  return <><h1>Страница не найдена</h1><Link to={homePath}>← Все лекции</Link></>
+  const { t } = useI18n()
+  return <><h1>{t('notFound')}</h1><Link to={homePath}>{t('backToLectures')}</Link></>
 }

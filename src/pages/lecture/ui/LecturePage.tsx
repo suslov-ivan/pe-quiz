@@ -1,27 +1,26 @@
+import { useI18n } from '#shared/i18n'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { questionLabel } from '#entities/lecture'
 import { lectures } from '#entities/lecture/catalog'
 import { TakeQuiz } from '#features/take-quiz'
 import { homePath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
-import styles from './LecturePage.module.scss'
 
 export function LecturePage({ notFound }: { notFound: ReactNode }) {
+  const { locale, t, questionCount } = useI18n()
   const { lectureId } = useParams()
   const lecture = lectures.find(item => item.id === lectureId)
   if (!lecture) return notFound
+  const labels = locale === 'en' && lecture.english ? lecture.english : lecture
+  const labelLanguage = labels === lecture ? 'ru' : 'en'
 
   return <>
-    <Link className={pageStyles.back} to={homePath}>← Все лекции</Link>
+    <Link className={pageStyles.back} to={homePath}>{t('backToLectures')}</Link>
     <div className={pageStyles.intro}>
-      {lecture.demo && <span className={pageStyles.badge}>Демо</span>}
-      <h1>{lecture.title}</h1>
-      {lecture.topic && <p>{lecture.topic}</p>}
-      <p>{questionLabel(lecture.questions.length)}</p>
-      {lecture.fromScreenshots && <p className={styles.source}>
-        Для вопросов без объяснений результат показывает совпадение с ответами на снимках.
-      </p>}
+      {lecture.demo && <span className={pageStyles.badge}>{t('demo')}</span>}
+      <h1 lang={labelLanguage}>{labels.title}</h1>
+      {labels.topic && <p lang={labelLanguage}>{labels.topic}</p>}
+      <p>{questionCount(lecture.questions.length)}</p>
     </div>
     <TakeQuiz key={lecture.id} lecture={lecture} />
   </>

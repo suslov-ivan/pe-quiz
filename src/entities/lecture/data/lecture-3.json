@@ -3,7 +3,10 @@
   "title": "Лекция 3",
   "topic": "Организм и опорно-двигательный аппарат",
   "order": 3,
-  "fromScreenshots": true,
+  "english": {
+    "title": "Lecture 3",
+    "topic": "The human body and musculoskeletal system"
+  },
   "questions": [
     {
       "id": "q-01",

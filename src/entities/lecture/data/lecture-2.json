@@ -3,7 +3,10 @@
   "title": "Лекция 2",
   "topic": "Физические качества и подготовка",
   "order": 2,
-  "fromScreenshots": true,
+  "english": {
+    "title": "Lecture 2",
+    "topic": "Physical abilities and training"
+  },
   "questions": [
     {
       "id": "q-01",

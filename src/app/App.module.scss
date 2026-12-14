@@ -34,3 +34,17 @@ main.shell { padding-block: clamp(1.5rem, 7vw, 4rem); }
   background: #a9c2ff;
   color: #111b31;
 }
+
+.headerRow { display: flex; align-items: center; justify-content: space-between; gap: .25rem .75rem; flex-wrap: wrap; }
+.headerControls { display: flex; align-items: center; gap: .65rem; }
+.statisticsLink { padding: .45rem .15rem; text-decoration: none; }
+.statisticsLink:hover, .statisticsLink[aria-current='page'] { text-decoration: underline; }
+.language {
+  min-height: 2.75rem;
+  padding: .35rem .55rem;
+  background: #11141a;
+  border: 1px solid #61708a;
+  border-radius: .45rem;
+  color: inherit;
+  font: inherit;
+}
