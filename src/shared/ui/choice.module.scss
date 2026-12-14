@@ -1,0 +1,15 @@
+.answers { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.answers legend { padding: 0; margin-bottom: .55rem; color: #b5bfce; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.option { padding: .6rem .75rem; margin-bottom: .45rem; border: 1px solid #404b5e; border-radius: .45rem; }
+.option:has(input:checked) { border-color: #a9c2ff; background: #25324a; }
+.option:has(input:disabled) { cursor: default; }
+.option small { display: block; }
+.option input { accent-color: #a9c2ff; flex-shrink: 0; width: 1.1rem; height: 1.1rem; margin: 0; }
+.option small { color: #b5bfce; }

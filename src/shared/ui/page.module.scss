@@ -1,0 +1,13 @@
+.back { display: inline-block; margin-bottom: 1.25rem; }
+.intro { margin-bottom: 1.65rem; }
+.intro h1 { margin: .4rem 0 0; font-size: clamp(1.85rem, 5vw, 2.8rem); letter-spacing: -.035em; }
+
+.badge {
+  display: inline-block;
+  padding: .1rem .55rem;
+  background: #26334a;
+  color: #c6d7ff;
+  border-radius: .3rem;
+  font-size: .8rem;
+}
+.intro p { color: #b5bfce; }

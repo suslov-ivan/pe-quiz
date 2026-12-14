@@ -1,0 +1,14 @@
+.catalog { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.lectureCard {
+  composes: surface from '../../../shared/ui/surface.module.scss';
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+.lectureCard:hover { border-color: #a9c2ff; background: #202838; }
+.lectureCard h2 { margin: .45rem 0 0; font-size: 1.2rem; }
+.arrow { color: #a9c2ff; font-size: 1.5rem; }
+.lectureCard p { color: #b5bfce; }

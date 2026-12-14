@@ -1,0 +1,26 @@
+type Option = { id: string; label: string }
+type QuestionBase = {
+  id: string
+  prompt: string
+  explanation?: string
+  answerSource?: 'screenshot'
+}
+export type Question = QuestionBase & (
+  | { type: 'single'; options: Option[]; correct: string }
+  | { type: 'multiple'; options: Option[]; correct: string[] }
+  | { type: 'text'; accepted: string[] }
+  | ({ type: 'matching'; pairs: { label: string; correct: string }[] } & (
+      | { figure: string; figureAlt: string; choices?: never }
+      | { choices: Option[]; figure?: never; figureAlt?: never }
+    ))
+)
+export type Lecture = {
+  id: string
+  title: string
+  demo?: boolean
+  topic?: string
+  order?: number
+  fromScreenshots?: boolean
+  questions: Question[]
+}
+export type Answer = string | string[]
