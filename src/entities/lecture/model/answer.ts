@@ -5,7 +5,8 @@ function normalize(text: string) {
     .trim().replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' ')
 }
 
-export function isCorrect(question: Question, answer: Answer) {
+export function isCorrect(question: Question, answer: Answer | null) {
+  if (answer === null) return false
   switch (question.type) {
     case 'single': return answer === question.correct
     case 'multiple': return Array.isArray(answer) && new Set(answer).size === question.correct.length &&
@@ -17,7 +18,8 @@ export function isCorrect(question: Question, answer: Answer) {
   }
 }
 
-export function describeAnswer(question: Question, answer: Answer) {
+export function describeAnswer(question: Question, answer: Answer | null) {
+  if (answer === null) return ''
   if (question.type === 'text') return typeof answer === 'string' ? answer.trim() : ''
   if (question.type === 'matching') {
     if (!Array.isArray(answer)) return ''

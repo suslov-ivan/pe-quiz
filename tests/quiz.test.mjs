@@ -27,7 +27,7 @@ test('lecture JSON uses unique IDs and valid answer keys', () => {
       assert.ok(nonempty(question.id) && !questionIds.has(question.id))
       questionIds.add(question.id)
       assert.ok(nonempty(question.prompt))
-      if (question.explanation !== undefined) assert.ok(nonempty(question.explanation))
+      assert.ok(nonempty(question.explanation), lecture.id + '/' + question.id + ' needs an explanation')
       if (question.type === 'matching') {
         assert.ok(question.pairs.length > 1)
         assert.equal(new Set(question.pairs.map(pair => pair.label)).size, question.pairs.length)
@@ -168,4 +168,13 @@ test('statistics weights accuracy by answered questions and compares best attemp
   assert.equal(summarizeAttempts([]).accuracy, undefined)
   assert.equal(summarizeAttempts([]).best, undefined)
   assert.equal(summarizeAttempts([{ score: 0, total: 1, missed: ['a'], mode: 'study' }]).accuracy, 0)
+})
+
+test('skipped questions count as mistakes in both modes', () => {
+  for (const mode of ['study', 'exam']) {
+    const attempt = summarize(sampleQuestions, [null, 'Эпителий', null], mode)
+    assert.equal(attempt.total, 3)
+    assert.equal(attempt.score, 1)
+    assert.deepEqual(attempt.missed, [single.id, ontogenesis.id])
+  }
 })

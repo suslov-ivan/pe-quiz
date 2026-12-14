@@ -14,17 +14,31 @@ export function useQuizSession(historyKey: string, mode: Mode) {
     if (!questions.length) return
     setResult(undefined)
     setAnswer(emptyAnswer(questions[0]))
-    setRun({ questions, mode, index: 0, answers: [], checked: false })
+    setRun({ questions, mode, index: 0, answers: [] })
   }
 
   function submit() {
-    if (!run || !hasAnswer(answer)) return
-    if (mode === 'study' && !run.checked) {
-      setRun({ ...run, checked: true })
-      return
+    if (!run) return
+    if (run.review !== undefined) {
+      advance(run, run.review)
+    } else if (hasAnswer(answer)) {
+      recordResponse(run, answer)
     }
+  }
 
-    const answers = [...run.answers, answer]
+  function skip() {
+    if (!run || run.review !== undefined) return
+    setAnswer(emptyAnswer(run.questions[run.index]))
+    recordResponse(run, null)
+  }
+
+  function recordResponse(run: Run, response: Answer | null) {
+    if (run.mode === 'study') setRun({ ...run, review: response })
+    else advance(run, response)
+  }
+
+  function advance(run: Run, response: Answer | null) {
+    const answers = [...run.answers, response]
     const index = run.index + 1
     if (index === run.questions.length) {
       const attempt = summarize(run.questions, answers, mode)
@@ -34,11 +48,11 @@ export function useQuizSession(historyKey: string, mode: Mode) {
     }
 
     setAnswer(emptyAnswer(run.questions[index]))
-    setRun({ ...run, index, answers, checked: false })
+    setRun({ ...run, index, answers, review: undefined })
   }
 
   return {
-    run, result, answer, setAnswer, history: readHistory(historyKey), start, submit,
+    run, result, answer, setAnswer, history: readHistory(historyKey), start, submit, skip,
     leaveRun: () => setRun(undefined),
     leaveResult: () => setResult(undefined),
   }

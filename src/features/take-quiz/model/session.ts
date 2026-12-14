@@ -3,7 +3,13 @@ import { isCorrect } from '#entities/lecture'
 import type { Answer, Question } from '#entities/lecture'
 import { shuffle } from '#shared/lib/shuffle'
 
-export type Run = { questions: Question[]; mode: Mode; index: number; answers: Answer[]; checked: boolean }
+export type Run = {
+  questions: Question[]
+  mode: Mode
+  index: number
+  answers: (Answer | null)[]
+  review?: Answer | null
+}
 export type Result = { run: Run; attempt: Attempt; saved: boolean }
 
 export function prepare(
@@ -22,7 +28,7 @@ export function prepare(
   })
 }
 
-export function summarize(questions: Question[], answers: Answer[], mode: Mode): Attempt {
+export function summarize(questions: Question[], answers: (Answer | null)[], mode: Mode): Attempt {
   const missed = questions.filter((question, index) => !isCorrect(question, answers[index])).map(q => q.id)
   return { score: questions.length - missed.length, total: questions.length, missed, mode }
 }

@@ -48,7 +48,7 @@ export function TakeQuiz({ lecture, lectures }: Props) {
 
   if (run) {
     return <QuizQuestion run={run} answer={session.answer} setAnswer={session.setAnswer}
-      heading={heading} submit={session.submit} leave={session.leaveRun} />
+      heading={heading} submit={session.submit} skip={session.skip} leave={session.leaveRun} />
   }
   if (result) {
     return <QuizResult result={result} heading={heading}
